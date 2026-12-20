@@ -1,0 +1,126 @@
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 12px 0;
+}
+
+.experience-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: stretch;
+}
+
+.experience-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px var(--primary-light);
+  margin-top: 28px;
+  flex-shrink: 0;
+}
+
+.experience-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 10px;
+  min-height: 40px;
+}
+
+.experience-content {
+  padding: 26px 28px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.experience-content:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary-border);
+}
+
+.experience-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.experience-role {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+.experience-chip {
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.experience-company {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.experience-description {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 16px;
+}
+
+.experience-tags .tag {
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+@media (max-width: 600px) {
+  .experience-item {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px 0;
+  }
+
+  .experience-content {
+    padding: 22px;
+  }
+
+  .experience-role {
+    font-size: 20px;
+  }
+}

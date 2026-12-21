@@ -36,7 +36,7 @@ function About() {
               />
               <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/70 bg-white/85 px-3.5 py-2 backdrop-blur-md">
                 <span className="text-xs font-bold text-ink">{personal.name}</span>
-                <span className="text-[11px] font-semibold text-primary">Year 5 · ICE</span>
+                <span className="text-[11px] font-semibold text-primary">Year 5 · ITC</span>
               </div>
             </div>
 

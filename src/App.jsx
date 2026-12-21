@@ -10,7 +10,7 @@ import Contact from './components/sections/Contact'
 
 function App() {
   return (
-    <div className="app">
+    <div className="min-h-screen bg-bg text-ink">
       <Navbar />
       <main>
         <Hero />

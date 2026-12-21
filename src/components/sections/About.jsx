@@ -1,89 +1,78 @@
 import { personal } from '../../data/portfolio'
-import './About.css'
+import personalImage from '../../assets/images/personal-img.png'
+import Reveal from '../common/Reveal'
 
-const principles = [
-  {
-    number: '01',
-    title: 'Clean & reliable APIs',
-    description: 'Structuring backend services, validation, and database schemas so endpoints stay predictable and easy to extend.',
-  },
-  {
-    number: '02',
-    title: 'Thoughtful interfaces',
-    description: 'Building clear, responsive user flows that feel fast, intuitive, and accessible on both desktop and mobile.',
-  },
-  {
-    number: '03',
-    title: 'Maintainable craft',
-    description: 'Writing readable code and collaborating smoothly in Agile teams so software remains dependable well beyond launch.',
-  },
+const facts = [
+  { label: 'Focus', value: personal.role },
+  { label: 'Education', value: 'ICE · Institute of Technology of Cambodia' },
+  { label: 'Location', value: personal.location },
+  { label: 'Email', value: personal.email, href: `mailto:${personal.email}` },
 ]
 
 function About() {
   return (
-    <section className="section about" id="about">
-      <div className="container">
-        <div className="section-header">
-          <span className="section-label">About</span>
-          <h2 className="section-title">Engineering student, full-stack builder</h2>
-          <p className="section-description">
-            A quick look at my background, how I work, and the principles I bring to every project.
-          </p>
-        </div>
-
-        <div className="about-grid">
-          <div className="about-text">
-            {personal.about.map((paragraph, index) => (
-              <p key={index} className="about-paragraph">
-                {paragraph}
-              </p>
-            ))}
-
-            <div className="about-details">
-              <div className="about-detail">
-                <span className="about-detail-label">Name</span>
-                <span className="about-detail-value">{personal.name}</span>
-              </div>
-              <div className="about-detail">
-                <span className="about-detail-label">Location</span>
-                <span className="about-detail-value">{personal.location}</span>
-              </div>
-              <div className="about-detail">
-                <span className="about-detail-label">Focus</span>
-                <span className="about-detail-value">{personal.role}</span>
-              </div>
-              <div className="about-detail">
-                <span className="about-detail-label">Email</span>
-                <a className="about-detail-value about-detail-link" href={`mailto:${personal.email}`}>
-                  {personal.email}
-                </a>
-              </div>
-              <div className="about-detail">
-                <span className="about-detail-label">Phone</span>
-                <a className="about-detail-value about-detail-link" href={`tel:${personal.phone.replace(/\s/g, '')}`}>
-                  {personal.phone}
-                </a>
-              </div>
-            </div>
+    <section className="section border-b border-line-soft bg-bg" id="about">
+      <div className="page-container">
+        <Reveal>
+          <div className="section-header">
+            <span className="section-label">About</span>
+            <h2 className="section-title">Engineering student, full-stack builder</h2>
+            <p className="section-description">
+              A quick look at my background, the technologies I work with, and how I approach building reliable full-stack applications.
+            </p>
           </div>
+        </Reveal>
 
-          <div className="about-principles">
-            <div className="about-principles-header">
-              <span className="about-principles-kicker">What I care about</span>
+        <Reveal delay={80}>
+          <div className="grid grid-cols-[290px_minmax(0,1fr)] items-center gap-12 rounded-[26px] border border-line/80 bg-white p-8 shadow-sm max-[860px]:grid-cols-1 max-[860px]:gap-8 max-[640px]:p-6">
+            <div className="relative mx-auto w-full max-w-[290px] overflow-hidden rounded-[20px] border border-line-soft bg-linear-to-b from-[#eef3f9] via-[#f5f8fc] to-[#e3ebf5] pt-4">
+              <img
+                src={personalImage}
+                alt={personal.name}
+                width="1102"
+                height="1416"
+                loading="lazy"
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/70 bg-white/85 px-3.5 py-2 backdrop-blur-md">
+                <span className="text-xs font-bold text-ink">{personal.name}</span>
+                <span className="text-[11px] font-semibold text-primary">Year 5 · ICE</span>
+              </div>
             </div>
-            <div className="about-principles-list">
-              {principles.map((item) => (
-                <article className="principle-card" key={item.number}>
-                  <span className="principle-number">{item.number}</span>
-                  <div>
-                    <h3 className="principle-title">{item.title}</h3>
-                    <p className="principle-text">{item.description}</p>
+
+            <div className="flex flex-col justify-between gap-7">
+              <div className="space-y-4">
+                {personal.about.map((paragraph, index) => (
+                  <p key={index} className="text-[17px] leading-[1.78] text-ink-muted max-[640px]:text-[16px]">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <dl className="grid grid-cols-2 gap-x-8 gap-y-5 border-t border-line-soft pt-6 max-[600px]:grid-cols-1">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex flex-col gap-1">
+                    <dt className="text-[11.5px] font-bold tracking-[0.1em] text-ink-soft uppercase">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-[15px] font-semibold text-ink">
+                      {fact.href ? (
+                        <a
+                          href={fact.href}
+                          className="break-all text-primary transition-colors hover:text-primary-dark hover:underline hover:underline-offset-4"
+                        >
+                          {fact.value}
+                        </a>
+                      ) : (
+                        fact.value
+                      )}
+                    </dd>
                   </div>
-                </article>
-              ))}
+                ))}
+              </dl>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

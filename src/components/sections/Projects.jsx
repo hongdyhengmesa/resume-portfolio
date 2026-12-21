@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../../data/portfolio'
 import ProjectCard from '../common/ProjectCard'
-import './Projects.css'
+import Reveal from '../common/Reveal'
 
 function Projects() {
   const [filter, setFilter] = useState('all')
@@ -11,42 +11,72 @@ function Projects() {
     filter === 'featured' ? projects.filter((p) => p.featured) : projects
 
   return (
-    <section className="section projects" id="projects">
-      <div className="container">
-        <div className="section-header projects-header">
-          <div>
-            <span className="section-label">Projects</span>
-            <h2 className="section-title">Things I&apos;ve built</h2>
-            <p className="section-description">
-              Academic and internship projects that show how I approach full-stack development, APIs, and teamwork.
-            </p>
-          </div>
+    <section className="section border-b border-line-soft bg-bg" id="projects">
+      <div className="page-container">
+        <Reveal>
+          <div className="section-header flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="section-label">Projects</span>
+              <h2 className="section-title">Selected work</h2>
+              <p className="section-description">
+                Academic and internship projects focused on clean architecture, REST APIs, and dependable user experiences.
+              </p>
+            </div>
 
-          <div className="projects-filter" role="tablist" aria-label="Filter projects">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'all'}
-              className={`projects-filter-btn ${filter === 'all' ? 'is-active' : ''}`}
-              onClick={() => setFilter('all')}
+            <div
+              className="inline-flex items-center gap-1 rounded-full border border-line bg-white p-1 shadow-xs"
+              role="tablist"
+              aria-label="Filter projects"
             >
-              All
-              <span className="projects-filter-count">{projects.length}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'featured'}
-              className={`projects-filter-btn ${filter === 'featured' ? 'is-active' : ''}`}
-              onClick={() => setFilter('featured')}
-            >
-              Featured
-              <span className="projects-filter-count">{featuredCount}</span>
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === 'all'}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 ${
+                  filter === 'all'
+                    ? 'bg-ink text-white shadow-xs'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+                onClick={() => setFilter('all')}
+              >
+                All
+                <span
+                  className={`rounded-full px-1.5 py-px text-[11px] font-bold tabular-nums ${
+                    filter === 'all'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-subtle text-ink-soft'
+                  }`}
+                >
+                  {projects.length}
+                </span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === 'featured'}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 ${
+                  filter === 'featured'
+                    ? 'bg-ink text-white shadow-xs'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+                onClick={() => setFilter('featured')}
+              >
+                Featured
+                <span
+                  className={`rounded-full px-1.5 py-px text-[11px] font-bold tabular-nums ${
+                    filter === 'featured'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-subtle text-ink-soft'
+                  }`}
+                >
+                  {featuredCount}
+                </span>
+              </button>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="projects-grid">
+        <div className="grid grid-cols-2 gap-6 max-[820px]:grid-cols-1">
           {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.title}

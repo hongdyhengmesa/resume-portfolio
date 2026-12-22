@@ -23,13 +23,15 @@ const skillLogos = {
   Postman: `${DEVICON_BASE}/postman/postman-original.svg`,
 }
 
+const darkInvertLogos = new Set(['Express.js', 'GitHub'])
+
 function SqlLogo() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="shrink-0" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="size-[18px] shrink-0 sm:size-5" aria-hidden="true">
       <ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="#3b82f6" />
-      <path d="M4.5 5.5v4.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" fill="#2563eb" fillOpacity="0.22" stroke="#2563eb" strokeWidth="1.6" />
-      <path d="M4.5 10v4.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V10" fill="#0ea5e9" fillOpacity="0.18" stroke="#2563eb" strokeWidth="1.6" />
-      <path d="M4.5 14.5V19c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-4.5" fill="#0ea5e9" fillOpacity="0.12" stroke="#1d4ed8" strokeWidth="1.6" />
+      <path d="M4.5 5.5v4.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V5.5" fill="#2563eb" fillOpacity="0.22" stroke="#3b82f6" strokeWidth="1.6" />
+      <path d="M4.5 10v4.5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V10" fill="#0ea5e9" fillOpacity="0.18" stroke="#3b82f6" strokeWidth="1.6" />
+      <path d="M4.5 14.5V19c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-4.5" fill="#0ea5e9" fillOpacity="0.12" stroke="#60a5fa" strokeWidth="1.6" />
     </svg>
   )
 }
@@ -45,7 +47,7 @@ function SkillLogo({ name }) {
   if (!src || failed) {
     return (
       <span
-        className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-primary-light text-[10px] font-bold text-primary"
+        className="inline-flex size-[18px] shrink-0 items-center justify-center rounded-md bg-primary-light text-[10px] font-bold text-primary sm:size-5"
         aria-hidden="true"
       >
         {name.slice(0, 2).toUpperCase()}
@@ -62,7 +64,9 @@ function SkillLogo({ name }) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className="size-5 shrink-0 object-contain"
+      className={`size-[18px] shrink-0 object-contain sm:size-5 ${
+        darkInvertLogos.has(name) ? 'dark:invert dark:brightness-110' : ''
+      }`}
     />
   )
 }
@@ -94,7 +98,7 @@ const groupIcons = {
 
 function Skills() {
   return (
-    <section className="section border-b border-line-soft bg-white" id="skills">
+    <section className="section border-b border-line-soft bg-elevated" id="skills">
       <div className="page-container">
         <Reveal>
           <div className="section-header section-header-center">
@@ -106,30 +110,30 @@ function Skills() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-5 max-[760px]:grid-cols-1 max-[760px]:gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
           {skillGroups.map((group, idx) => (
             <Reveal key={group.title} delay={idx * 60}>
-              <article className="h-full rounded-[22px] border border-line/80 bg-bg/60 p-7 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:bg-white hover:shadow-card max-[760px]:p-6">
-                <div className="mb-5 flex items-center justify-between gap-4 border-b border-line-soft pb-4">
+              <article className="h-full rounded-[20px] border border-line/80 bg-bg/60 p-5 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:bg-elevated hover:shadow-card sm:rounded-[22px] sm:p-6 lg:p-7">
+                <div className="mb-4 flex items-center justify-between gap-4 border-b border-line-soft pb-3.5 sm:mb-5 sm:pb-4">
                   <div className="flex items-center gap-3">
                     <span
-                      className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-primary shadow-xs"
+                      className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-primary shadow-xs sm:size-10"
                       aria-hidden="true"
                     >
                       {groupIcons[group.title] || groupIcons.Tools}
                     </span>
-                    <h3 className="text-[19px] font-bold tracking-[-0.015em] text-ink">
+                    <h3 className="text-[18px] font-bold tracking-[-0.015em] text-ink sm:text-[19px]">
                       {group.title}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold tabular-nums text-ink-soft ring-1 ring-line-soft">
+                  <span className="rounded-full bg-elevated px-2.5 py-0.5 text-xs font-bold tabular-nums text-ink-soft ring-1 ring-line-soft">
                     {String(group.items.length).padStart(2, '0')}
                   </span>
                 </div>
-                <ul className="flex list-none flex-wrap gap-2.5">
+                <ul className="flex list-none flex-wrap gap-2 sm:gap-2.5">
                   {group.items.map((item) => (
                     <li
-                      className="inline-flex items-center gap-2.5 rounded-xl border border-line/90 bg-white px-3.5 py-2 text-[14.5px] font-semibold text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-light/40 hover:shadow-sm"
+                      className="inline-flex items-center gap-2 rounded-xl border border-line/90 bg-elevated px-3 py-1.5 text-[13.5px] font-semibold text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-light hover:shadow-sm sm:gap-2.5 sm:px-3.5 sm:py-2 sm:text-[14.5px]"
                       key={item}
                     >
                       <SkillLogo name={item} />

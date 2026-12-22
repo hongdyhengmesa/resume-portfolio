@@ -11,21 +11,21 @@ const focusAreas = [
 function Hero() {
   return (
     <section
-      className="relative overflow-clip border-b border-line-soft bg-linear-to-b from-white via-white to-bg pt-36 pb-24 max-[640px]:pt-28 max-[640px]:pb-16"
+      className="relative overflow-clip border-b border-line-soft bg-linear-to-b from-elevated via-elevated to-bg pt-24 pb-14 transition-colors duration-200 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
       id="home"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-[length:24px_24px] opacity-45 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,black_10%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-[length:24px_24px] opacity-45 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,black_10%,transparent_100%)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] dark:opacity-35"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-36 right-[-4%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.09)_0%,rgba(14,165,233,0.04)_45%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -top-36 right-[-4%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.09)_0%,rgba(14,165,233,0.04)_45%,transparent_72%)] blur-3xl sm:h-[520px] sm:w-[520px] dark:bg-[radial-gradient(circle,rgba(59,130,246,0.18)_0%,rgba(56,189,248,0.08)_45%,transparent_72%)]"
         aria-hidden="true"
       />
 
-      <div className="page-container relative z-[1] grid grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] items-center gap-16 max-[1020px]:grid-cols-1 max-[1020px]:gap-12">
+      <div className="page-container relative z-[1] grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 xl:gap-16">
         <div>
-          <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1.5 text-[13px] font-semibold text-emerald-800 backdrop-blur-sm">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-emerald-800 backdrop-blur-sm sm:mb-7 sm:text-[13px] dark:border-emerald-500/30 dark:bg-emerald-500/12 dark:text-emerald-300">
             <span
               className="size-2 animate-pulse-dot rounded-full bg-emerald"
               aria-hidden="true"
@@ -33,29 +33,29 @@ function Hero() {
             <span>{personal.availability}</span>
           </div>
 
-          <p className="mb-2 text-[16px] font-semibold tracking-[0.02em] text-primary">
+          <p className="mb-1.5 text-[15px] font-semibold tracking-[0.02em] text-primary sm:mb-2 sm:text-[16px]">
             {personal.greeting}
           </p>
-          <h1 className="mb-5 text-[clamp(42px,5.8vw,68px)] leading-[1.03] font-extrabold tracking-[-0.03em] text-ink">
+          <h1 className="mb-4 text-[clamp(34px,7.5vw,66px)] leading-[1.04] font-extrabold tracking-[-0.03em] text-ink sm:mb-5">
             <span className="block">{personal.name}</span>
-            <span className="mt-2 block text-[clamp(24px,3.2vw,38px)] leading-[1.15] font-semibold tracking-[-0.02em] text-ink-soft">
+            <span className="mt-1.5 block text-[clamp(20px,4.4vw,38px)] leading-[1.16] font-semibold tracking-[-0.02em] text-ink-soft sm:mt-2">
               {personal.role}
             </span>
           </h1>
 
-          <p className="mb-8 max-w-[520px] text-[18px] leading-[1.7] text-ink-muted max-[640px]:text-[16.5px]">
+          <p className="mb-7 max-w-[540px] text-[16px] leading-[1.68] text-ink-muted sm:mb-8 sm:text-[17.5px] lg:text-[18px]">
             {personal.tagline}
           </p>
 
-          <div className="mb-9 flex flex-wrap items-center gap-3">
-            <a className="btn btn-primary" href="#projects">
+          <div className="mb-7 flex flex-wrap items-center gap-3 max-[440px]:flex-col max-[440px]:items-stretch sm:mb-9">
+            <a className="btn btn-primary max-[440px]:w-full" href="#projects">
               Explore projects
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
             <a
-              className="btn btn-outline"
+              className="btn btn-outline max-[440px]:w-full"
               href={personal.resume}
               target="_blank"
               rel="noopener noreferrer"
@@ -67,11 +67,11 @@ function Hero() {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <div className="flex items-center gap-2">
               {personal.socials.github && (
                 <a
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-white text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-ink hover:shadow-sm"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-elevated text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-ink hover:shadow-sm"
                   href={personal.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -84,7 +84,7 @@ function Hero() {
               )}
               {personal.socials.linkedin && (
                 <a
-                  className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-white text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-primary hover:shadow-sm"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-elevated text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-primary hover:shadow-sm"
                   href={personal.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -96,7 +96,7 @@ function Hero() {
                 </a>
               )}
               <a
-                className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-white text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-primary hover:shadow-sm"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-line bg-elevated text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-primary hover:shadow-sm"
                 href={`mailto:${personal.email}`}
                 aria-label="Email"
               >
@@ -106,7 +106,7 @@ function Hero() {
                 </svg>
               </a>
             </div>
-            <div className="h-5 w-px bg-line max-[640px]:hidden" aria-hidden="true" />
+            <div className="hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
             <p className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke="currentColor" strokeWidth="1.7" />
@@ -117,11 +117,11 @@ function Hero() {
           </div>
         </div>
 
-        <div className="flex justify-end max-[1020px]:justify-start">
-          <div className="w-[min(100%,450px)] overflow-hidden rounded-[26px] border border-line/90 bg-white shadow-lg transition-transform duration-300 ease-smooth hover:-translate-y-1 max-[1020px]:w-[min(100%,520px)]">
-            <div className="flex items-center justify-between gap-4 border-b border-line-soft px-6 py-5 max-[500px]:flex-col max-[500px]:items-start">
-              <div className="flex items-center gap-3.5">
-                <div className="size-14 shrink-0 overflow-hidden rounded-2xl border border-line bg-linear-to-b from-[#edf2f8] to-[#dfe7f2]">
+        <div className="flex justify-center lg:justify-end">
+          <div className="w-full overflow-hidden rounded-[22px] border border-line/90 bg-elevated shadow-lg transition-all duration-300 ease-smooth hover:-translate-y-1 sm:rounded-[26px] lg:max-w-[450px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-4 py-4 sm:px-6 sm:py-5">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                <div className="size-12 shrink-0 overflow-hidden rounded-2xl border border-line bg-linear-to-b from-[#edf2f8] to-[#dfe7f2] sm:size-14 dark:from-[#1e293b] dark:to-[#0f172a]">
                   <img
                     src={personalImage}
                     alt={personal.name}
@@ -130,18 +130,22 @@ function Hero() {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div>
-                  <p className="text-[17px] leading-tight font-bold text-ink">{personal.name}</p>
-                  <p className="mt-0.5 text-[13.5px] font-medium text-ink-soft">{personal.shortRole}</p>
+                <div className="min-w-0">
+                  <p className="truncate text-[16px] leading-tight font-bold text-ink sm:text-[17px]">
+                    {personal.name}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-medium text-ink-soft sm:text-[13.5px]">
+                    {personal.shortRole}
+                  </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary-border bg-primary-light px-3 py-1 text-xs font-semibold text-primary-dark">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary-border bg-primary-light px-2.5 py-1 text-[11.5px] font-semibold text-primary-dark sm:px-3 sm:text-xs">
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
                 ITC · Year 5
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 p-5 max-[520px]:grid-cols-1">
+            <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-3 sm:p-5">
               {focusAreas.map((item) => (
                 <div
                   className="flex flex-col gap-1 rounded-2xl border border-line-soft bg-bg p-3.5 transition-colors duration-200 hover:border-line hover:bg-subtle/70"
@@ -150,7 +154,7 @@ function Hero() {
                   <span className="text-[11px] font-bold tracking-[0.1em] text-primary uppercase">
                     {item.label}
                   </span>
-                  <span className="text-[14px] leading-snug font-semibold text-ink">
+                  <span className="text-[13.5px] leading-snug font-semibold text-ink sm:text-[14px]">
                     {item.value}
                   </span>
                 </div>
@@ -159,11 +163,11 @@ function Hero() {
 
             <div className="grid grid-cols-3 divide-x divide-line-soft border-t border-line-soft bg-subtle/60">
               {stats.map((stat) => (
-                <div className="flex flex-col px-4 py-4 text-center" key={stat.label}>
-                  <span className="text-[19px] leading-tight font-bold tabular-nums text-ink">
+                <div className="flex flex-col px-2 py-3.5 text-center sm:px-4 sm:py-4" key={stat.label}>
+                  <span className="text-[16px] leading-tight font-bold tabular-nums text-ink sm:text-[19px]">
                     {stat.value}
                   </span>
-                  <span className="mt-0.5 text-[12px] font-medium text-ink-soft">
+                  <span className="mt-0.5 text-[11px] font-medium text-ink-soft sm:text-[12px]">
                     {stat.label}
                   </span>
                 </div>

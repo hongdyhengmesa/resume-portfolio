@@ -1,11 +1,47 @@
 import { useState, useEffect } from 'react'
 import { navLinks, personal } from '../../data/portfolio'
+import { useTheme } from '../../hooks/useTheme'
+
+function ThemeToggleButton({ isDark, onToggle, className = '' }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-elevated text-ink-muted shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:text-ink hover:shadow-sm lg:size-9 ${className}`}
+    >
+      {isDark ? (
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.9" />
+          <path
+            d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+      ) : (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a8.5 8.5 0 1 0 11.2 11.2Z"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </button>
+  )
+}
 
 function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [activeSection, setActiveSection] = useState('')
+  const { isDark, toggleTheme } = useTheme()
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,8 +86,15 @@ function Navbar() {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setOpen(false)
+    }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
 
   const handleNavClick = () => setOpen(false)
@@ -67,8 +110,8 @@ function Navbar() {
     <header
       className={`fixed top-0 left-0 z-[100] w-full transition-all duration-300 ease-smooth ${
         scrolled
-          ? 'border-b border-line/80 bg-white/85 py-3 shadow-[0_1px_16px_rgba(15,23,42,0.04)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent py-5'
+          ? 'border-b border-line/80 bg-elevated/88 py-2.5 shadow-[0_1px_16px_rgba(15,23,42,0.04)] backdrop-blur-xl sm:py-3 dark:shadow-[0_1px_20px_rgba(0,0,0,0.45)]'
+          : 'border-b border-transparent bg-transparent py-3.5 sm:py-5'
       }`}
     >
       <div
@@ -77,9 +120,17 @@ function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="page-container flex items-center justify-between gap-6">
+      {open && (
+        <div
+          className="fixed inset-0 top-0 z-[2] bg-slate-950/25 backdrop-blur-[2px] lg:hidden dark:bg-black/50"
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+        />
+      )}
+
+      <div className="page-container relative z-[5] flex items-center justify-between gap-3 sm:gap-4">
         <a
-          className="group z-[5] inline-flex shrink-0 items-center gap-2.5 text-[16px] font-bold text-ink"
+          className="group inline-flex min-w-0 shrink-0 items-center gap-2.5 text-[15px] font-bold text-ink sm:text-[16px]"
           href="#home"
           aria-label="Go to top"
           onClick={() => {
@@ -87,48 +138,52 @@ function Navbar() {
             handleNavClick()
           }}
         >
-          <span className="inline-flex size-8 items-center justify-center rounded-lg bg-ink text-xs font-bold tracking-[0.04em] text-white transition-colors duration-200 group-hover:bg-primary">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-ink text-xs font-bold tracking-[0.04em] text-white transition-colors duration-200 group-hover:bg-primary dark:bg-white dark:text-slate-950 dark:group-hover:bg-primary dark:group-hover:text-white">
             {initials}
           </span>
-          <span className="tracking-[-0.02em] max-[440px]:text-[15px]">{personal.name}</span>
+          <span className="truncate tracking-[-0.02em]">{personal.name}</span>
         </a>
 
-        <button
-          className={`z-[5] ml-auto hidden size-10 flex-col items-center justify-center gap-1.5 rounded-full border border-line bg-elevated transition-colors duration-200 max-[960px]:inline-flex ${
-            open ? 'border-primary-border bg-primary-light' : ''
-          }`}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          aria-controls="navbar-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span
-            className={`block h-[1.5px] w-[16px] rounded-full bg-ink transition-transform duration-200 ${
-              open ? 'translate-y-[3.75px] rotate-45' : ''
+        <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <ThemeToggleButton isDark={isDark} onToggle={toggleTheme} />
+          <button
+            type="button"
+            className={`inline-flex size-10 flex-col items-center justify-center gap-1.5 rounded-full border border-line bg-elevated transition-colors duration-200 ${
+              open ? 'border-primary-border bg-primary-light' : ''
             }`}
-          />
-          <span
-            className={`block h-[1.5px] w-[16px] rounded-full bg-ink transition-transform duration-200 ${
-              open ? '-translate-y-[3.75px] -rotate-45' : ''
-            }`}
-          />
-        </button>
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="navbar-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={`block h-[1.5px] w-[16px] rounded-full bg-ink transition-transform duration-200 ${
+                open ? 'translate-y-[3.75px] rotate-45' : ''
+              }`}
+            />
+            <span
+              className={`block h-[1.5px] w-[16px] rounded-full bg-ink transition-transform duration-200 ${
+                open ? '-translate-y-[3.75px] -rotate-45' : ''
+              }`}
+            />
+          </button>
+        </div>
 
         <nav
           id="navbar-menu"
-          className={`flex items-center gap-5 max-[960px]:absolute max-[960px]:top-[calc(100%+10px)] max-[960px]:right-4 max-[960px]:left-4 max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-3 max-[960px]:rounded-2xl max-[960px]:border max-[960px]:border-line max-[960px]:bg-white max-[960px]:p-4 max-[960px]:shadow-lg ${
-            open ? 'max-[960px]:flex' : 'max-[960px]:hidden'
-          }`}
+          className={`${
+            open ? 'flex' : 'hidden'
+          } absolute top-[calc(100%+10px)] right-4 left-4 max-h-[calc(100dvh-84px)] flex-col items-stretch gap-3 overflow-y-auto rounded-2xl border border-line bg-elevated p-4 shadow-lg sm:right-6 sm:left-6 lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-2.5 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none xl:gap-3`}
         >
-          <ul className="flex list-none items-center gap-0.5 rounded-full border border-line/80 bg-white/80 p-1 shadow-xs backdrop-blur-md max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:gap-1 max-[960px]:rounded-none max-[960px]:border-0 max-[960px]:bg-transparent max-[960px]:p-0 max-[960px]:shadow-none">
+          <ul className="flex list-none flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:gap-0.5 lg:rounded-full lg:border lg:border-line/80 lg:bg-elevated/80 lg:p-1 lg:shadow-xs lg:backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href
               return (
                 <li key={link.href}>
                   <a
-                    className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[14px] font-medium transition-all duration-200 max-[960px]:w-full max-[960px]:rounded-xl max-[960px]:px-3.5 max-[960px]:py-2.5 ${
+                    className={`inline-flex min-h-[44px] w-full items-center rounded-xl px-3.5 py-2.5 text-[15px] font-medium transition-all duration-200 lg:min-h-0 lg:w-auto lg:rounded-full lg:px-3 lg:py-1.5 lg:text-[14px] xl:px-3.5 ${
                       isActive
-                        ? 'bg-ink font-semibold text-white shadow-xs'
+                        ? 'bg-ink font-semibold text-white shadow-xs dark:bg-white dark:text-slate-950'
                         : 'text-ink-muted hover:bg-subtle hover:text-ink'
                     }`}
                     href={link.href}
@@ -140,8 +195,11 @@ function Navbar() {
               )
             })}
           </ul>
+
+          <ThemeToggleButton isDark={isDark} onToggle={toggleTheme} className="hidden lg:inline-flex" />
+
           <a
-            className="btn btn-primary px-4! py-2! text-[13.5px]! max-[960px]:w-full max-[960px]:justify-center max-[960px]:py-2.5!"
+            className="btn btn-primary w-full justify-center lg:min-h-0 lg:w-auto lg:px-4! lg:py-2! lg:text-[13.5px]!"
             href={personal.resume}
             target="_blank"
             rel="noopener noreferrer"

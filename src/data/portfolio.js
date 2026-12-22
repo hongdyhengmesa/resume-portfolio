@@ -2,6 +2,11 @@
 // Resume source: src/assets/images/Hong_Dyhengmesa_CV copy.pdf
 
 import resumeUrl from '../assets/images/Hong_Dyhengmesa_CV copy.pdf?url'
+import nearMeImage from '../assets/images/near_me.png'
+import ccnImage from '../assets/images/ccn.png'
+import eStoreImage from '../assets/images/e-store.png'
+import itcLogo from '../assets/images/itc.png'
+import gicLogo from '../assets/images/gic.jpeg'
 
 export const personal = {
   name: 'Hong Dyhengmesa',
@@ -60,6 +65,7 @@ export const skills = skillGroups.flatMap((group) =>
   group.items.map((name) => ({ name, category: group.title })),
 );
 
+
 export const projects = [
   {
     title: 'NeaMeSocial',
@@ -69,7 +75,8 @@ export const projects = [
     initials: 'NS',
     accent: 'violet',
     featured: true,
-    source: 'https://github.com/hongdyhengmesa',
+    image: nearMeImage,
+    source: 'https://nmsfrontend.vercel.app/login?redirect=/',
     live: '',
   },
   {
@@ -80,7 +87,8 @@ export const projects = [
     initials: 'CN',
     accent: 'blue',
     featured: true,
-    source: 'https://github.com/hongdyhengmesa',
+    image: ccnImage,
+    source: 'https://ccn.dev.camcyber.com/#/auth',
     live: '',
   },
   {
@@ -91,6 +99,7 @@ export const projects = [
     initials: 'ES',
     accent: 'emerald',
     featured: true,
+    image: eStoreImage,
     source: 'https://github.com/hongdyhengmesa',
     live: '',
   },
@@ -142,6 +151,7 @@ export const education = [
     school: 'Institute of Technology of Cambodia',
     degree: 'Information and Communication Engineering',
     detail: 'Year 5',
+    logos: [itcLogo, gicLogo],
     description:
       'Engineering studies focused on information and communication systems, with hands-on academic software projects.',
   },

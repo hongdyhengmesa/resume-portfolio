@@ -16,32 +16,32 @@ function Contact() {
   }
 
   return (
-    <section className="section bg-white" id="contact">
+    <section className="section bg-elevated" id="contact">
       <div className="page-container">
         <Reveal>
-          <div className="relative grid grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] items-center gap-12 overflow-hidden rounded-[28px] border border-slate-800/80 bg-dark px-14 py-14 shadow-lg max-[920px]:grid-cols-1 max-[920px]:gap-8 max-[920px]:px-8 max-[920px]:py-10 max-[600px]:rounded-[22px] max-[600px]:px-6 max-[600px]:py-8">
+          <div className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[22px] border border-slate-800/80 bg-[#0b1120] p-6 shadow-lg sm:rounded-[26px] sm:p-9 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-12 lg:rounded-[28px] lg:p-14 dark:border-slate-700/70 dark:bg-[#11192c]">
             <div
-              className="pointer-events-none absolute -top-40 -right-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.28)_0%,transparent_70%)]"
+              className="pointer-events-none absolute -top-40 -right-24 size-[340px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.28)_0%,transparent_70%)] sm:size-[420px]"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-36 left-[15%] size-[320px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.16)_0%,transparent_70%)]"
+              className="pointer-events-none absolute -bottom-36 left-[15%] size-[260px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.16)_0%,transparent_70%)] sm:size-[320px]"
               aria-hidden="true"
             />
 
             <div className="relative z-[1]">
-              <span className="mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-blue-300 uppercase">
+              <span className="mb-2.5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-blue-300 uppercase sm:mb-3">
                 Contact
               </span>
-              <h2 className="section-title text-[clamp(30px,4vw,42px)]! text-white!">
+              <h2 className="section-title text-[clamp(26px,4.5vw,42px)]! text-white!">
                 Let&apos;s build something together
               </h2>
-              <p className="section-description mb-8! max-w-[520px]! text-slate-400!">
+              <p className="section-description mb-7! max-w-[520px]! text-slate-400! sm:mb-8!">
                 I&apos;m open to internships, collaborative projects, and opportunities where I can keep learning while shipping useful software.
               </p>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 max-[480px]:flex-col max-[480px]:items-stretch">
                 <a
-                  className="btn bg-white text-ink shadow-[0_6px_18px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 hover:bg-primary-light hover:text-primary-dark"
+                  className="btn bg-white text-slate-950 shadow-[0_6px_18px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 max-[480px]:w-full"
                   href={`mailto:${personal.email}`}
                 >
                   Send an email
@@ -51,7 +51,7 @@ function Contact() {
                 </a>
                 <button
                   type="button"
-                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12"
+                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12 max-[480px]:w-full"
                   onClick={handleCopyEmail}
                 >
                   {copied ? 'Email copied' : 'Copy email'}
@@ -67,7 +67,7 @@ function Contact() {
                   )}
                 </button>
                 <a
-                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12"
+                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12 max-[480px]:w-full"
                   href={personal.resume}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -80,13 +80,13 @@ function Contact() {
               </div>
             </div>
 
-            <div className="relative z-[1] flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md max-[600px]:p-5">
+            <div className="relative z-[1] grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:grid-cols-2 sm:p-7 lg:grid-cols-1">
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase">
                   Email
                 </span>
                 <a
-                  className="text-[15.5px] font-semibold break-all text-white transition-colors hover:text-blue-300"
+                  className="text-[15px] font-semibold break-all text-white transition-colors hover:text-blue-300 sm:text-[15.5px]"
                   href={`mailto:${personal.email}`}
                 >
                   {personal.email}
@@ -97,7 +97,7 @@ function Contact() {
                   Phone
                 </span>
                 <a
-                  className="text-[15.5px] font-semibold text-white transition-colors hover:text-blue-300"
+                  className="text-[15px] font-semibold text-white transition-colors hover:text-blue-300 sm:text-[15.5px]"
                   href={`tel:${personal.phone.replace(/\s/g, '')}`}
                 >
                   {personal.phone}
@@ -107,9 +107,9 @@ function Contact() {
                 <span className="text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase">
                   Location
                 </span>
-                <p className="text-[15.5px] font-semibold text-white">{personal.location}</p>
+                <p className="text-[15px] font-semibold text-white sm:text-[15.5px]">{personal.location}</p>
               </div>
-              <div className="flex flex-col gap-2 border-t border-white/10 pt-4">
+              <div className="flex flex-col gap-2 border-t border-white/10 pt-4 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-4">
                 <span className="text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase">
                   Socials
                 </span>

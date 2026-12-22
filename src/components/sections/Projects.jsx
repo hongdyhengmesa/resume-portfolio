@@ -14,7 +14,7 @@ function Projects() {
     <section className="section border-b border-line-soft bg-bg" id="projects">
       <div className="page-container">
         <Reveal>
-          <div className="section-header flex flex-wrap items-end justify-between gap-6">
+          <div className="section-header flex flex-col items-start justify-between gap-5 md:flex-row md:items-end md:gap-6">
             <div>
               <span className="section-label">Projects</span>
               <h2 className="section-title">Selected work</h2>
@@ -24,7 +24,7 @@ function Projects() {
             </div>
 
             <div
-              className="inline-flex items-center gap-1 rounded-full border border-line bg-white p-1 shadow-xs"
+              className="inline-flex w-full items-center gap-1 rounded-full border border-line bg-elevated p-1 shadow-xs sm:w-auto"
               role="tablist"
               aria-label="Filter projects"
             >
@@ -32,9 +32,9 @@ function Projects() {
                 type="button"
                 role="tab"
                 aria-selected={filter === 'all'}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 sm:flex-initial ${
                   filter === 'all'
-                    ? 'bg-ink text-white shadow-xs'
+                    ? 'bg-ink text-white shadow-xs dark:bg-white dark:text-slate-950'
                     : 'text-ink-muted hover:text-ink'
                 }`}
                 onClick={() => setFilter('all')}
@@ -43,7 +43,7 @@ function Projects() {
                 <span
                   className={`rounded-full px-1.5 py-px text-[11px] font-bold tabular-nums ${
                     filter === 'all'
-                      ? 'bg-white/20 text-white'
+                      ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
                       : 'bg-subtle text-ink-soft'
                   }`}
                 >
@@ -54,9 +54,9 @@ function Projects() {
                 type="button"
                 role="tab"
                 aria-selected={filter === 'featured'}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 ${
+                className={`inline-flex min-h-[38px] flex-1 items-center justify-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 sm:flex-initial ${
                   filter === 'featured'
-                    ? 'bg-ink text-white shadow-xs'
+                    ? 'bg-ink text-white shadow-xs dark:bg-white dark:text-slate-950'
                     : 'text-ink-muted hover:text-ink'
                 }`}
                 onClick={() => setFilter('featured')}
@@ -65,7 +65,7 @@ function Projects() {
                 <span
                   className={`rounded-full px-1.5 py-px text-[11px] font-bold tabular-nums ${
                     filter === 'featured'
-                      ? 'bg-white/20 text-white'
+                      ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
                       : 'bg-subtle text-ink-soft'
                   }`}
                 >
@@ -76,7 +76,7 @@ function Projects() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-6 max-[820px]:grid-cols-1">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
           {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.title}

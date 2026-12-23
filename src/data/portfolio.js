@@ -1,12 +1,17 @@
-// Central place to customize your portfolio content.
-// Resume source: src/assets/images/Hong_Dyhengmesa_CV copy.pdf
+// Single source of truth for the portfolio website AND the generated CV.
+// Edit this file, bump resumeMeta.version/updated, then run:
+//   npm run cv:build   (regenerates public/cv.html + public/Hong_Dyhengmesa_CV.pdf)
+//   npm run cv:check   (verifies the CV matches this file)
+// See RESUME_CHANGELOG.md for the history of changes.
 
-import resumeUrl from '../assets/images/Hong_Dyhengmesa_CV copy.pdf?url'
-import nearMeImage from '../assets/images/near_me.png'
-import ccnImage from '../assets/images/ccn.png'
-import eStoreImage from '../assets/images/e-store.png'
-import itcLogo from '../assets/images/itc.png'
-import gicLogo from '../assets/images/gic.jpeg'
+export const resumeMeta = {
+  version: '1.1.2',
+  updated: '2026-12-24',
+  filename: 'Hong_Dyhengmesa_CV.pdf',
+};
+
+const summary =
+  'Fifth-year Information and Communication Engineering student at ITC with practical experience in backend development and academic software projects. Passionate about full-stack development, with hands-on experience in NestJS, Vue.js, Spring Boot, PostgreSQL and REST APIs. Eager to apply technical skills, solve real-world problems and build reliable software.';
 
 export const personal = {
   name: 'Hong Dyhengmesa',
@@ -17,14 +22,15 @@ export const personal = {
     'I build reliable web applications with clean APIs, thoughtful interfaces, and practical architecture.',
   greeting: "Hello, I'm",
   availability: 'Open to new opportunities',
+  summary,
   about: [
-    "I'm a fifth-year Information and Communication Engineering student at the Institute of Technology of Cambodia, with practical experience in backend development and academic software projects.",
-    'I work across the stack with NestJS, Vue.js, Spring Boot, PostgreSQL, and REST APIs. I enjoy solving real problems, improving my craft, and building software that is dependable in use and maintainable over time.',
+    summary,
+    'I work across the stack with Vue.js, NestJS, Express.js, Spring Boot, PostgreSQL, and REST APIs. I enjoy solving real problems, improving my craft, and building software that is dependable in use and maintainable over time.',
   ],
   email: 'mesahongdyheng@gmail.com',
   phone: '+855 81 5584 09',
   location: 'Phnom Penh, Cambodia',
-  resume: resumeUrl,
+  resume: `/${resumeMeta.filename}`,
   socials: {
     github: 'https://github.com/hongdyhengmesa',
     linkedin: 'https://www.linkedin.com/in/hong-dyhengmesa',
@@ -41,18 +47,19 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
+// Every item here is printed on the CV under "Technical Skills".
 export const skillGroups = [
   {
-    title: 'Languages',
-    items: ['Java', 'JavaScript', 'C/C++', 'Dart', 'SQL'],
+    title: 'Frontend',
+    items: ['Vue.js', 'Tailwind CSS', 'Pinia'],
   },
   {
-    title: 'Frameworks',
-    items: ['Vue.js', 'Node.js', 'Express.js', 'NestJS', 'Spring Boot', 'Flutter'],
+    title: 'Backend',
+    items: ['NestJS', 'Node.js', 'Express.js'],
   },
   {
-    title: 'Databases',
-    items: ['PostgreSQL', 'MySQL'],
+    title: 'Database',
+    items: ['PostgreSQL', 'MySQL', 'Sequelize ORM'],
   },
   {
     title: 'Tools',
@@ -65,19 +72,62 @@ export const skills = skillGroups.flatMap((group) =>
   group.items.map((name) => ({ name, category: group.title })),
 );
 
-
+// `includeInCV` controls whether a project is printed on the CV.
+// `cvTitle` overrides the heading on the CV only.
 export const projects = [
   {
     title: 'NeaMeSocial',
     description:
       'A location-based social platform with authentication, posts, comments, and social interactions, backed by REST APIs and PostgreSQL.',
     stack: ['Vue.js', 'NestJS', 'Pinia', 'PostgreSQL', 'Tailwind CSS'],
+    highlights: [
+      'Built a location-based social networking platform.',
+      'Developed REST APIs with NestJS and PostgreSQL.',
+      'Implemented authentication, posts, comments and social interactions.',
+      'Worked in an Agile team using Git and GitHub.',
+    ],
     initials: 'NS',
     accent: 'violet',
     featured: true,
-    image: nearMeImage,
+    image: new URL('../assets/images/near_me.png', import.meta.url).href,
     source: 'https://nmsfrontend.vercel.app/login?redirect=/',
     live: '',
+    includeInCV: true,
+  },
+  {
+    title: 'E-Shop',
+    cvTitle: 'E-Shop: E-commerce Web Application',
+    description:
+      'An e-commerce web application with product browsing, authentication, a shopping cart, and database-backed APIs.',
+    stack: ['Vue.js', 'Express.js', 'Pinia', 'Tailwind CSS', 'Sequelize ORM'],
+    highlights: [
+      'Built product browsing, authentication and a shopping cart.',
+      'Developed REST APIs and managed the database with Express.js and Sequelize ORM.',
+    ],
+    initials: 'ES',
+    accent: 'emerald',
+    featured: true,
+    image: new URL('../assets/images/e-store.png', import.meta.url).href,
+    source: 'https://github.com/hongdyhengmesa',
+    live: '',
+    includeInCV: true,
+  },
+  {
+    title: 'ClassroomCast',
+    description:
+      'A classroom broadcasting platform for screen sharing and network access control over a local network, delivered in an Agile team.',
+    stack: ['Scrum', 'Networking', 'Team Project'],
+    highlights: [
+      'A classroom broadcasting platform for screen sharing and network access control over a local network.',
+      'Coordinated Scrum activities as Scrum Master in a team project.',
+      'Implemented features in the codebase as a developer.',
+    ],
+    initials: 'CC',
+    accent: 'rose',
+    featured: false,
+    source: 'https://github.com/hongdyhengmesa',
+    live: '',
+    includeInCV: true,
   },
   {
     title: 'Cambodian Nurse License System',
@@ -87,54 +137,27 @@ export const projects = [
     initials: 'CN',
     accent: 'blue',
     featured: true,
-    image: ccnImage,
+    image: new URL('../assets/images/ccn.png', import.meta.url).href,
     source: 'https://ccn.dev.camcyber.com/#/auth',
     live: '',
-  },
-  {
-    title: 'E-Shop',
-    description:
-      'An e-commerce web application with product browsing, authentication, a shopping cart, and database-backed APIs.',
-    stack: ['Vue.js', 'Express.js', 'Pinia', 'Sequelize', 'Tailwind CSS'],
-    initials: 'ES',
-    accent: 'emerald',
-    featured: true,
-    image: eStoreImage,
-    source: 'https://github.com/hongdyhengmesa',
-    live: '',
-  },
-  {
-    title: 'Conference Management System',
-    description:
-      'A Spring Boot system for event scheduling, participant registration, session management, and CRUD operations.',
-    stack: ['Spring Boot', 'Java', 'Apache Tomcat', 'MySQL'],
-    initials: 'CM',
-    accent: 'amber',
-    featured: false,
-    source: 'https://github.com/hongdyhengmesa',
-    live: '',
-  },
-  {
-    title: 'ClassroomCast',
-    description:
-      'A classroom broadcasting platform for screen sharing and network access control over a local network, delivered in an Agile team.',
-    stack: ['Scrum', 'Networking', 'Team Project'],
-    initials: 'CC',
-    accent: 'rose',
-    featured: false,
-    source: 'https://github.com/hongdyhengmesa',
-    live: '',
+    includeInCV: false,
   },
 ];
 
+// `includeInCV` items are printed under "Work Experiences" on the CV.
 export const experiences = [
   {
     role: 'Backend Developer Intern',
     company: 'Cambodian Nurse License System (CNLS)',
     period: '3 months',
     description:
-      'Developed the backend using NestJS and built REST APIs to support the licensing system.',
+      'Developed the backend of the Cambodian Nurse License System (CNLS) using NestJS. Built REST APIs to support the licensing system.',
+    highlights: [
+      'Developed the backend of the Cambodian Nurse License System (CNLS) using NestJS.',
+      'Built REST APIs to support the licensing system.',
+    ],
     tags: ['NestJS', 'REST APIs', 'Backend'],
+    includeInCV: true,
   },
   {
     role: 'Scrum Master & Developer',
@@ -143,23 +166,30 @@ export const experiences = [
     description:
       'Coordinated Scrum activities and implemented platform features for a local-network classroom broadcasting system.',
     tags: ['Scrum', 'Development', 'Agile'],
+    includeInCV: false,
   },
 ];
 
 export const education = [
   {
     school: 'Institute of Technology of Cambodia',
+    shortName: 'ITC',
     degree: 'Information and Communication Engineering',
     detail: 'Year 5',
-    logos: [itcLogo, gicLogo],
+    logos: [
+      new URL('../assets/images/itc.png', import.meta.url).href,
+      new URL('../assets/images/gic.jpeg', import.meta.url).href,
+    ],
     description:
       'Engineering studies focused on information and communication systems, with hands-on academic software projects.',
+    includeInCV: true,
   },
   {
     school: 'Australian Centre for Education',
     degree: 'ACE General English Program',
     detail: 'Level 7B',
     description: 'English language training completed at level 7B.',
+    includeInCV: true,
   },
 ];
 

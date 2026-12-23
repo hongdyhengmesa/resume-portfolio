@@ -1,12 +1,13 @@
-import { personal, stats } from '../../data/portfolio'
+import { education, personal, skillGroups, stats } from '../../data/portfolio'
 import personalImage from '../../assets/images/personal-img.png'
 
-const focusAreas = [
-  { label: 'Backend', value: 'NestJS, Spring Boot, Express' },
-  { label: 'Frontend', value: 'Vue.js, Pinia, Tailwind CSS' },
-  { label: 'Databases', value: 'PostgreSQL, MySQL' },
-  { label: 'Workflow', value: 'REST APIs, Docker, Scrum' },
-]
+// Derived from the same skill groups printed on the CV.
+const focusAreas = skillGroups.map((group) => ({
+  label: group.title,
+  value: group.items.join(', '),
+}))
+
+const primarySchool = education[0]
 
 function Hero() {
   return (
@@ -141,7 +142,7 @@ function Hero() {
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-primary-border bg-primary-light px-2.5 py-1 text-[11.5px] font-semibold text-primary-dark sm:px-3 sm:text-xs">
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-                ITC · Year 5
+                {primarySchool.shortName} · {primarySchool.detail}
               </span>
             </div>
 

@@ -17,6 +17,10 @@ Dated snapshots of earlier CVs are kept in `resume-history/`.
 
 ## History
 
+### 1.1.3 — 2026-12-24
+
+- Added the live demo link (`https://ecommerce-e-stores.netlify.app/`) for the E-Shop (e-store) project.
+
 ### 1.1.2 — 2026-12-24
 
 - Changed the About section's school abbreviation from `ICE` to `ITC` (now uses `education[0].shortName` consistently with the Hero; removed the unused `shortDegree` field).

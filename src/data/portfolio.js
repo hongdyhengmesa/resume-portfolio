@@ -5,7 +5,7 @@
 // See RESUME_CHANGELOG.md for the history of changes.
 
 export const resumeMeta = {
-  version: '1.1.2',
+  version: '1.1.3',
   updated: '2026-12-24',
   filename: 'Hong_Dyhengmesa_CV.pdf',
 };
@@ -109,7 +109,7 @@ export const projects = [
     featured: true,
     image: new URL('../assets/images/e-store.png', import.meta.url).href,
     source: 'https://github.com/hongdyhengmesa',
-    live: '',
+    live: 'https://ecommerce-e-stores.netlify.app/',
     includeInCV: true,
   },
   {

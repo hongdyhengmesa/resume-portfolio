@@ -1,9 +1,9 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "updated": "2026-12-24",
-  "fingerprint": "161c8ab4e453ab1bd8f7bc9cdc3bcd10dd24956a8e086e385e26a06825b28238",
-  "htmlSha256": "8142a7ff3bdf87bc19b3eea9242f85945c4de3350da42c002c8dd1ddeab6d670",
-  "pdfSha256": "e803281dd9f3816a9156e2ef98cb8abf44511317f6ea4013d2068c45c15d3195",
-  "generatedAt": "2026-12-23T17:17:59.336Z",
+  "fingerprint": "10218cdc0bbd9a41464417783acba88569f367e4dee07190e3edd3a986cccc55",
+  "htmlSha256": "6e0c75aa301591b973818eef4a1e18e3350ef33a9e139ce1877e720b1afe7515",
+  "pdfSha256": "bd715cbb99d9f93bbb7138da4c2203a4bdd9d9472fc7183abf58d029e32f6736",
+  "generatedAt": "2026-12-24T00:46:19.659Z",
   "generator": "scripts/build-cv.js"
 }

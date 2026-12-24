@@ -18,9 +18,9 @@ function About() {
         <Reveal>
           <div className="section-header">
             <span className="section-label">About</span>
-            <h2 className="section-title">Engineering student, full-stack builder</h2>
+            <h2 className="section-title">Engineering student, web developer</h2>
             <p className="section-description">
-              A quick look at my background, the technologies I work with, and how I approach building reliable full-stack applications.
+              A quick look at my background, the technologies I work with, and how I approach building reliable web applications.
             </p>
           </div>
         </Reveal>

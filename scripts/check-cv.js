@@ -6,10 +6,11 @@ import { renderCvHtml } from './cv-template.js'
 import { ROOT, fingerprintOf, loadPortfolioData, sha256, shortFingerprint } from './cv-data.js'
 
 const data = await loadPortfolioData()
-const { filename, version, updated } = data.resumeMeta
+const { filename, version, updated, source } = data.resumeMeta
 const htmlPath = path.join(ROOT, 'public', 'cv.html')
 const pdfPath = path.join(ROOT, 'public', filename)
 const manifestPath = path.join(ROOT, 'public', 'cv-manifest.json')
+const sourcePath = source ? path.join(ROOT, source) : null
 
 const problems = []
 const notices = []
@@ -65,8 +66,17 @@ if (manifest) {
   if (fs.existsSync(pdfPath) && manifest.pdfSha256) {
     check(
       manifest.pdfSha256 === sha256(pdfPath, fs),
-      `public/${filename} was modified outside the generator — edit src/data/portfolio.js and run "npm run cv:build".`,
+      `public/${filename} was modified outside the generator — update ${source || 'src/data/portfolio.js'} and run "npm run cv:build".`,
     )
+  }
+  if (sourcePath) {
+    check(fs.existsSync(sourcePath), `Missing CV source PDF: ${source}.`)
+    if (fs.existsSync(sourcePath) && fs.existsSync(pdfPath)) {
+      check(
+        sha256(pdfPath, fs) === sha256(sourcePath, fs),
+        `public/${filename} does not match ${source} — run "npm run cv:build".`,
+      )
+    }
   }
 }
 
@@ -110,9 +120,9 @@ if (process.platform === 'darwin' && fs.existsSync(pdfPath)) {
 
     const pdfText = compact(execFileSync('swift', [swiftScript, pdfPath], { encoding: 'utf8' }))
 
+    // A hand-made source PDF has no generated footer with the version/fingerprint.
     const expectedTokens = [
-      shortFingerprint(data),
-      `v${version}`,
+      ...(sourcePath ? [] : [shortFingerprint(data), `v${version}`]),
       data.personal.name,
       data.personal.email,
       ...data.skillGroups.flatMap((group) => [group.title, ...group.items]),

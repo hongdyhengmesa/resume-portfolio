@@ -58,8 +58,8 @@ function ProjectCard({ project, spotlight = false }) {
     : 'flex flex-col'
 
   const mediaLayout = spotlight
-    ? 'aspect-[16/10] border-b border-line-soft md:aspect-auto md:min-h-[260px] md:border-r md:border-b-0 lg:min-h-[300px]'
-    : 'aspect-[16/10] border-b border-line-soft'
+    ? 'aspect-[16/9] border-b border-line-soft md:aspect-auto md:min-h-[260px] md:border-r md:border-b-0 lg:min-h-[300px]'
+    : 'aspect-[16/9] border-b border-line-soft'
 
   const bodyLayout = spotlight
     ? 'p-5 sm:p-6 md:justify-center md:p-7 lg:px-9 lg:py-9'
@@ -70,7 +70,7 @@ function ProjectCard({ project, spotlight = false }) {
       className={`group overflow-hidden rounded-[20px] border border-line/85 bg-elevated shadow-xs transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-line-strong hover:shadow-card sm:rounded-[24px] ${cardLayout}`}
     >
       <div
-        className={`relative flex items-center justify-center overflow-hidden bg-linear-to-br ${hasImage ? 'p-0' : 'px-5 pt-12 pb-6 sm:p-7'} ${theme.bg} ${mediaLayout}`}
+        className={`relative flex items-center justify-center overflow-hidden bg-linear-to-br ${hasImage ? 'px-4 pt-11 pb-4 sm:px-5 sm:pt-12 sm:pb-5' : 'px-5 pt-12 pb-6 sm:p-7'} ${theme.bg} ${mediaLayout}`}
         aria-hidden={!hasImage}
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[length:20px_20px] opacity-60 dark:bg-[radial-gradient(rgba(226,232,240,0.12)_1px,transparent_1px)] dark:opacity-35" />
@@ -91,12 +91,14 @@ function ProjectCard({ project, spotlight = false }) {
         )}
 
         {hasImage ? (
-          <img
-            src={project.image}
-            alt={`${project.title} preview`}
-            className="relative z-[1] h-full w-full object-cover transition-transform duration-500 ease-smooth group-hover:scale-[1.02]"
-            loading="lazy"
-          />
+          <div className="relative z-[1] h-full w-full overflow-hidden rounded-xl border border-line/90 bg-elevated/95 p-1.5 shadow-sm ring-1 ring-white/70 transition-transform duration-500 ease-smooth group-hover:scale-[1.02] dark:border-white/15 dark:bg-slate-900/70 dark:ring-white/5">
+            <img
+              src={project.image}
+              alt={`${project.title} preview`}
+              className="size-full rounded-lg object-contain"
+              loading="lazy"
+            />
+          </div>
         ) : (
           <div
             className={`relative z-[1] flex w-[min(100%,220px)] flex-col items-center gap-3.5 rounded-2xl bg-white/92 p-5 shadow-card ring-1 backdrop-blur-md transition-transform duration-300 ease-smooth group-hover:-translate-y-1.5 sm:w-[min(100%,250px)] sm:gap-4 sm:p-6 dark:bg-slate-900/80 ${theme.ring}`}

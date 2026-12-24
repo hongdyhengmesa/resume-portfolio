@@ -5,19 +5,21 @@
 // See RESUME_CHANGELOG.md for the history of changes.
 
 export const resumeMeta = {
-  version: '1.1.3',
+  version: '1.2.2',
   updated: '2026-12-24',
   filename: 'Hong_Dyhengmesa_CV.pdf',
+  // Hand-made CV PDF to serve at /Hong_Dyhengmesa_CV.pdf (copied by npm run cv:build).
+  source: 'src/assets/images/Hong_Dyhengmesa_resume.pdf',
 };
 
 const summary =
-  'Fifth-year Information and Communication Engineering student at ITC with practical experience in backend development and academic software projects. Passionate about full-stack development, with hands-on experience in NestJS, Vue.js, Spring Boot, PostgreSQL and REST APIs. Eager to apply technical skills, solve real-world problems and build reliable software.';
+  'Fifth-year Information and Communication Engineering student at ITC with practical experience in backend development and academic software projects. Passionate about full-stack development, with hands-on experience in NestJS, Vue.js, PostgreSQL and REST APIs. Eager to apply technical skills, solve real-world problems and build reliable software.';
 
 export const personal = {
   name: 'Hong Dyhengmesa',
   firstName: 'Hong',
-  role: 'Full-Stack Web Developer',
-  shortRole: 'Full-Stack Developer',
+  role: 'Web Developer',
+  shortRole: 'Web Developer',
   tagline:
     'I build reliable web applications with clean APIs, thoughtful interfaces, and practical architecture.',
   greeting: "Hello, I'm",
@@ -25,7 +27,7 @@ export const personal = {
   summary,
   about: [
     summary,
-    'I work across the stack with Vue.js, NestJS, Express.js, Spring Boot, PostgreSQL, and REST APIs. I enjoy solving real problems, improving my craft, and building software that is dependable in use and maintainable over time.',
+    'I work across the stack with Vue.js, NestJS, Express.js, PostgreSQL, and REST APIs. I enjoy solving real problems, improving my craft, and building software that is dependable in use and maintainable over time.',
   ],
   email: 'mesahongdyheng@gmail.com',
   phone: '+855 81 5584 09',
@@ -90,8 +92,8 @@ export const projects = [
     accent: 'violet',
     featured: true,
     image: new URL('../assets/images/near_me.png', import.meta.url).href,
-    source: 'https://nmsfrontend.vercel.app/login?redirect=/',
-    live: '',
+    source: 'https://github.com/hongdyhengmesa',
+    live: 'https://nmsfrontend.vercel.app/login?redirect=/',
     includeInCV: true,
   },
   {
@@ -116,7 +118,7 @@ export const projects = [
     title: 'ClassroomCast',
     description:
       'A classroom broadcasting platform for screen sharing and network access control over a local network, delivered in an Agile team.',
-    stack: ['Scrum', 'Networking', 'Team Project'],
+    stack: ['Scrum', 'Team Project'],
     highlights: [
       'A classroom broadcasting platform for screen sharing and network access control over a local network.',
       'Coordinated Scrum activities as Scrum Master in a team project.',
@@ -138,8 +140,8 @@ export const projects = [
     accent: 'blue',
     featured: true,
     image: new URL('../assets/images/ccn.png', import.meta.url).href,
-    source: 'https://ccn.dev.camcyber.com/#/auth',
-    live: '',
+    source: 'https://github.com/hongdyhengmesa',
+    live: 'https://ccn.dev.camcyber.com/#/auth',
     includeInCV: false,
   },
 ];
@@ -148,8 +150,8 @@ export const projects = [
 export const experiences = [
   {
     role: 'Backend Developer Intern',
-    company: 'Cambodian Nurse License System (CNLS)',
-    period: '3 months',
+    company: 'CNLS',
+    period: 'July 2026 – October 2026',
     description:
       'Developed the backend of the Cambodian Nurse License System (CNLS) using NestJS. Built REST APIs to support the licensing system.',
     highlights: [
@@ -201,5 +203,5 @@ export const languages = [
 export const stats = [
   { label: 'Current focus', value: 'Year 5' },
   { label: 'Projects built', value: '5+' },
-  { label: 'Main stack', value: 'Full-Stack' },
+  { label: 'Role', value: 'Web Developer' },
 ];

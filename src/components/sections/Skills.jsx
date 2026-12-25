@@ -1,34 +1,6 @@
 import { skillGroups } from '../../data/portfolio'
 import Reveal from '../common/Reveal'
-import vuejsLogo from '../../assets/images/skills/vuejs.svg'
-import tailwindcssLogo from '../../assets/images/skills/tailwindcss.svg'
-import piniaLogo from '../../assets/images/skills/pinia.svg'
-import nestjsLogo from '../../assets/images/skills/nestjs.svg'
-import nodejsLogo from '../../assets/images/skills/nodejs.svg'
-import expressLogo from '../../assets/images/skills/express.svg'
-import postgresqlLogo from '../../assets/images/skills/postgresql.svg'
-import mysqlLogo from '../../assets/images/skills/mysql.svg'
-import sequelizeLogo from '../../assets/images/skills/sequelize.svg'
-import gitLogo from '../../assets/images/skills/git.svg'
-import githubLogo from '../../assets/images/skills/github.svg'
-import dockerLogo from '../../assets/images/skills/docker.svg'
-import postmanLogo from '../../assets/images/skills/postman.svg'
-
-const skillLogos = {
-  'Vue.js': vuejsLogo,
-  'Tailwind CSS': tailwindcssLogo,
-  Pinia: piniaLogo,
-  NestJS: nestjsLogo,
-  'Node.js': nodejsLogo,
-  'Express.js': expressLogo,
-  PostgreSQL: postgresqlLogo,
-  MySQL: mysqlLogo,
-  'Sequelize ORM': sequelizeLogo,
-  Git: gitLogo,
-  GitHub: githubLogo,
-  Docker: dockerLogo,
-  Postman: postmanLogo,
-}
+import { skillLogos } from '../../data/skillLogos'
 
 function SkillLogo({ name }) {
   const src = skillLogos[name]
@@ -100,7 +72,7 @@ function Skills() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
           {skillGroups.map((group, idx) => (
             <Reveal key={group.title} delay={idx * 60}>
-              <article className="h-full rounded-[20px] border border-line/80 bg-bg/60 p-5 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:bg-elevated hover:shadow-card sm:rounded-[22px] sm:p-6 lg:p-7">
+              <article className="h-full rounded-[20px] border border-line/80 bg-bg/60 p-4 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:bg-elevated hover:shadow-card sm:rounded-[22px] sm:p-5 lg:p-7">
                 <div className="mb-4 flex items-center justify-between gap-4 border-b border-line-soft pb-3.5 sm:mb-5 sm:pb-4">
                   <div className="flex items-center gap-3">
                     <span
@@ -120,7 +92,7 @@ function Skills() {
                 <ul className="flex list-none flex-wrap gap-2 sm:gap-2.5">
                   {group.items.map((item) => (
                     <li
-                      className="inline-flex items-center gap-2.5 rounded-xl border border-line/90 bg-elevated py-1.5 pr-3.5 pl-1.5 text-[13.5px] font-semibold text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-light hover:shadow-sm sm:gap-3 sm:py-2 sm:pr-4 sm:text-[14.5px]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-line/90 bg-elevated py-1.5 pr-2 pl-1 text-[13.5px] font-semibold text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:bg-primary-light hover:shadow-sm lg:gap-3 lg:py-2 lg:pr-4 lg:text-[14.5px]"
                       key={item}
                     >
                       <SkillLogo name={item} />

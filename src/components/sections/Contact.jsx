@@ -19,7 +19,7 @@ function Contact() {
     <section className="section bg-elevated" id="contact">
       <div className="page-container">
         <Reveal>
-          <div className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[22px] border border-slate-800/80 bg-[#0b1120] p-6 shadow-lg sm:rounded-[26px] sm:p-9 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-12 lg:rounded-[28px] lg:p-14 dark:border-slate-700/70 dark:bg-[#11192c]">
+          <div className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[22px] border border-slate-800/80 bg-[#0b1120] p-4 min-[375px]:p-6 shadow-lg sm:rounded-[26px] sm:p-9 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] lg:gap-12 lg:rounded-[28px] lg:p-14 dark:border-slate-700/70 dark:bg-[#11192c]">
             <div
               className="pointer-events-none absolute -top-40 -right-24 size-[340px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.28)_0%,transparent_70%)] sm:size-[420px]"
               aria-hidden="true"
@@ -39,9 +39,9 @@ function Contact() {
               <p className="section-description mb-7! max-w-[520px]! text-slate-400! sm:mb-8!">
                 I&apos;m open to internships, collaborative projects, and opportunities where I can keep learning while shipping useful software.
               </p>
-              <div className="flex flex-wrap items-center gap-3 max-[480px]:flex-col max-[480px]:items-stretch">
+              <div className="grid gap-3 min-[460px]:grid-cols-2 min-[580px]:grid-cols-3 [&_.btn]:px-2! [&_.btn]:text-sm!">
                 <a
-                  className="btn bg-white text-slate-950 shadow-[0_6px_18px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 max-[480px]:w-full"
+                  className="btn min-[460px]:max-[580px]:col-span-2 bg-white text-slate-950 shadow-[0_6px_18px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700"
                   href={`mailto:${personal.email}`}
                 >
                   Send an email
@@ -51,7 +51,7 @@ function Contact() {
                 </a>
                 <button
                   type="button"
-                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12 max-[480px]:w-full"
+                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12"
                   onClick={handleCopyEmail}
                 >
                   {copied ? 'Email copied' : 'Copy email'}
@@ -67,7 +67,7 @@ function Contact() {
                   )}
                 </button>
                 <a
-                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12 max-[480px]:w-full"
+                  className="btn border-white/15 bg-white/6 text-slate-100 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/12"
                   href={personal.resume}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -80,13 +80,13 @@ function Contact() {
               </div>
             </div>
 
-            <div className="relative z-[1] grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:grid-cols-2 sm:p-7 lg:grid-cols-1">
+            <div className="relative z-[1] grid grid-cols-1 gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md sm:grid-cols-[1.2fr_1fr] sm:p-7 lg:grid-cols-1">
               <div className="flex flex-col gap-1">
                 <span className="text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase">
                   Email
                 </span>
                 <a
-                  className="text-[15px] font-semibold break-all text-white transition-colors hover:text-blue-300 sm:text-[15.5px]"
+                  className="text-sm min-[375px]:text-[15px] font-semibold [overflow-wrap:anywhere] text-white transition-colors hover:text-blue-300 sm:text-[15.5px]"
                   href={`mailto:${personal.email}`}
                 >
                   {personal.email}
@@ -116,7 +116,7 @@ function Contact() {
                 <div className="flex flex-wrap gap-2">
                   {personal.socials.github && (
                     <a
-                      className="rounded-full border border-white/14 bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/16 hover:text-white"
+                      className="rounded-full border border-white/14 bg-white/8 inline-flex min-h-11 items-center px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/16 hover:text-white"
                       href={personal.socials.github}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -126,7 +126,7 @@ function Contact() {
                   )}
                   {personal.socials.linkedin && (
                     <a
-                      className="rounded-full border border-white/14 bg-white/8 px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/16 hover:text-white"
+                      className="rounded-full border border-white/14 bg-white/8 inline-flex min-h-11 items-center px-3.5 py-1.5 text-[13px] font-semibold text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/16 hover:text-white"
                       href={personal.socials.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"

@@ -25,10 +25,10 @@ function Education() {
             <div className="flex flex-col gap-4">
               {education.map((item) => (
                 <article
-                  className="rounded-[20px] border border-line/85 bg-elevated p-5 shadow-xs transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card sm:grid sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-4 sm:rounded-[22px] sm:p-6"
+                  className="rounded-[20px] border border-line/85 bg-elevated p-4 min-[375px]:p-5 shadow-xs transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card sm:grid sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-4 sm:rounded-[22px] sm:p-6"
                   key={item.school}
                 >
-                  <div className="mb-3 flex items-center justify-between gap-3 sm:mb-0 sm:block">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-3 sm:mb-0 sm:block">
                     {(() => {
                       const logos = item.logos?.length ? item.logos : item.logo ? [item.logo] : []
                       return logos.length > 0 ? (
@@ -82,7 +82,7 @@ function Education() {
           </Reveal>
 
           <Reveal delay={120}>
-            <aside className="rounded-[20px] border border-line/85 bg-elevated p-5 shadow-xs sm:rounded-[22px] sm:p-7">
+            <aside className="rounded-[20px] border border-line/85 bg-elevated p-4 min-[375px]:p-5 shadow-xs sm:rounded-[22px] sm:p-7">
               <div className="mb-5 flex items-center justify-between border-b border-line-soft pb-4">
                 <span className="text-xs font-bold tracking-[0.12em] text-primary uppercase">
                   Languages

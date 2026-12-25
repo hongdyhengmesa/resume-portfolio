@@ -19,11 +19,11 @@ function Experience() {
           <div className="divide-y divide-line-soft overflow-hidden rounded-[20px] border border-line/85 bg-elevated shadow-xs sm:rounded-[24px]">
             {experiences.map((item, index) => (
               <article
-                className="grid grid-cols-1 gap-3 p-5 transition-colors duration-200 hover:bg-bg/70 sm:p-7 md:grid-cols-[205px_minmax(0,1fr)] md:gap-7 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8 lg:p-8"
+                className="grid grid-cols-1 gap-3 p-4 min-[375px]:p-5 transition-colors duration-200 hover:bg-bg/70 sm:p-7 md:grid-cols-[190px_minmax(0,1fr)] md:gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8 lg:p-8"
                 key={`${item.company}-${item.role}-${index}`}
               >
                 <div className="flex flex-row flex-wrap items-center gap-2.5 md:flex-col md:items-start md:gap-2">
-                  <span className="inline-flex shrink-0 items-center rounded-full border border-primary-border bg-primary-light px-3 py-1 text-xs font-bold tracking-[0.03em] text-primary-dark">
+                  <span className="inline-flex max-w-full items-center rounded-full border border-primary-border bg-primary-light px-3 py-1 text-xs font-bold tracking-[0.03em] text-primary-dark">
                     {item.period}
                   </span>
                   <p className="text-[14px] font-semibold leading-snug text-ink-soft sm:text-[14.5px]">

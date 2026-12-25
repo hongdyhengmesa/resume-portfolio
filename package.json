@@ -12,6 +12,8 @@
     "cv:check": "node scripts/check-cv.js"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

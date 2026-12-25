@@ -54,23 +54,23 @@ function ProjectCard({ project, spotlight = false }) {
   const highlights = Array.isArray(project.highlights) ? project.highlights.filter(Boolean) : []
 
   const cardLayout = spotlight
-    ? 'flex flex-col md:col-span-2 md:grid md:grid-cols-2 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]'
+    ? 'flex flex-col md:col-span-2 lg:grid lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)]'
     : 'flex flex-col'
 
   const mediaLayout = spotlight
-    ? 'aspect-[16/9] border-b border-line-soft md:aspect-auto md:min-h-[260px] md:border-r md:border-b-0 lg:min-h-[300px]'
+    ? 'aspect-[16/9] border-b border-line-soft lg:aspect-auto lg:border-r lg:border-b-0 lg:min-h-[300px]'
     : 'aspect-[16/9] border-b border-line-soft'
 
   const bodyLayout = spotlight
-    ? 'p-5 sm:p-6 md:justify-center md:p-7 lg:px-9 lg:py-9'
-    : 'p-5 sm:p-6'
+    ? 'p-4 min-[375px]:p-5 sm:p-6 md:justify-center md:p-7 lg:px-9 lg:py-9'
+    : 'p-4 min-[375px]:p-5 sm:p-6'
 
   return (
     <article
       className={`group overflow-hidden rounded-[20px] border border-line/85 bg-elevated shadow-xs transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-line-strong hover:shadow-card sm:rounded-[24px] ${cardLayout}`}
     >
       <div
-        className={`relative flex items-center justify-center overflow-hidden bg-linear-to-br ${hasImage ? 'px-4 pt-11 pb-4 sm:px-5 sm:pt-12 sm:pb-5' : 'px-5 pt-12 pb-6 sm:p-7'} ${theme.bg} ${mediaLayout}`}
+        className={`relative flex items-center justify-center overflow-hidden bg-linear-to-br ${hasImage ? 'px-4 pt-11 pb-4 sm:px-5 sm:pt-12 sm:pb-5' : 'min-h-52 px-5 pt-12 pb-4 sm:min-h-60 sm:pt-14'} ${theme.bg} ${mediaLayout}`}
         aria-hidden={!hasImage}
       >
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.08)_1px,transparent_1px)] bg-[length:20px_20px] opacity-60 dark:bg-[radial-gradient(rgba(226,232,240,0.12)_1px,transparent_1px)] dark:opacity-35" />
@@ -161,10 +161,10 @@ function ProjectCard({ project, spotlight = false }) {
         </ul>
 
         {(hasLive || hasSource) && (
-          <div className="flex flex-wrap items-center gap-5 border-t border-line-soft pt-3.5 sm:pt-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line-soft pt-3.5 sm:pt-4">
             {hasLive && (
               <a
-                className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-primary transition-all duration-200 hover:gap-2 hover:text-primary-dark"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary transition-all duration-200 hover:gap-2 hover:text-primary-dark"
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -177,7 +177,7 @@ function ProjectCard({ project, spotlight = false }) {
             )}
             {hasSource && (
               <a
-                className="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-semibold text-ink transition-all duration-200 hover:gap-2 hover:text-primary"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink transition-all duration-200 hover:gap-2 hover:text-primary"
                 href={project.source}
                 target="_blank"
                 rel="noopener noreferrer"
